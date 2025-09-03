@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Farm Planner</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5fff5;
+      color: #333;
+    }
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      background: #4caf50;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌱 Smart Farm Planner</h1>
+    <p>ผู้ช่วยเกษตรกรในการวางแผนการเพาะปลูก</p>
+  </header>
+
+  <nav>
+    <a href="#home">หน้าแรก</a>
+    <a href="#planner">วางแผนฟาร์ม</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- หน้าแรก -->
+    <section id="home" class="card">
+      <h2>ยินดีต้อนรับ</h2>
+      <p>
+        Smart Farm Planner จะช่วยคุณวิเคราะห์พื้นที่การเกษตรของคุณ  
+        โดยใช้ข้อมูลพื้นฐาน เช่น ขนาดพื้นที่ ชนิดของดิน และแหล่งน้ำ  
+        เพื่อแนะนำพืชที่เหมาะสมในการปลูก 🌾🌽🍅
+      </p>
+    </section>
+
+    <!-- หน้าวางแผน -->
+    <section id="planner" class="card">
+      <h2>วางแผนฟาร์ม</h2>
+      <form id="farmForm">
+        <label>ขนาดพื้นที่ (ไร่):</label><br>
+        <input type="number" id="area" required><br><br>
+
+        <label>ชนิดของดิน:</label><br>
+        <select id="soil" required>
+          <option value="">-- เลือก --</option>
+          <option value="loam">ดินร่วน</option>
+          <option value="clay">ดินเหนียว</option>
+          <option value="sandy">ดินทราย</option>
+        </select><br><br>
+
+        <label>มีแหล่งน้ำเพียงพอหรือไม่:</label><br>
+        <select id="water" required>
+          <option value="">-- เลือก --</option>
+          <option value="yes">มีเพียงพอ</option>
+          <option value="no">ไม่เพียงพอ</option>
+        </select><br><br>
+
+        <button type="submit">แนะนำพืช</button>
+      </form>
+
+      <div id="result" style="margin-top:20px; font-weight:bold;"></div>
+    </section>
+
+  </div>
+
+  <script>
+    document.getElementById("farmForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let area = document.getElementById("area").value;
+      let soil = document.getElementById("soil").value;
+      let water = document.getElementById("water").value;
+
+      let recommendation = "";
+
+      if (soil === "loam" && water === "yes") {
+        recommendation = "แนะนำปลูก ข้าวโพด 🌽 หรือ ผักสวนครัว 🥦";
+      } else if (soil === "clay" && water === "yes") {
+        recommendation = "แนะนำปลูก ข้าว 🌾";
+      } else if (soil === "sandy" && water === "no") {
+        recommendation = "แนะนำปลูก มันสำปะหลัง 🍠";
+      } else {
+        recommendation = "ควรปรับปรุงดินหรือตรวจสอบแหล่งน้ำก่อนปลูก 🌱";
+      }
+
+      document.getElementById("result").innerText =
+        `📌 ขนาดพื้นที่ ${area} ไร่ → ${recommendation}`;
+    });
+  </script>
+
+</body>
+</html>
